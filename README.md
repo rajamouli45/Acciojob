@@ -2,9 +2,9 @@
 
 **The food ordering agent that can prove it is safe.**
 
-> **Live Demo:** `[Add your Vercel URL here after deploying, e.g. https://twiggy-genie.vercel.app]`
-> **Attack Lab:** `[Add your Vercel URL here]/attack-lab`
-> **MCP Endpoint:** `[Add your Vercel URL here]/mcp`
+> **Live Demo:** https://acciojob-s2z1.vercel.app
+> **Attack Lab:** https://acciojob-s2z1.vercel.app/attack-lab
+> **MCP Endpoint:** https://acciojob-s2z1.vercel.app/mcp
 > **Architecture Docs:** [ARCHITECTURE.md](./ARCHITECTURE.md)
 
 Built for **India AI Open · Round 2 (AI Engineer · Build)**. Twiggy Genie exposes a Twiggy commerce backend (120 restaurants, 3,000 dishes, 6 cities) over a stateless **Streamable HTTP MCP server (`/mcp`)**, enforces every rule in a single pure **Policy Engine**, attaches a plain-English **Safety Receipt** to every cart & preview, and lets judges test 8 real traps in the live **Attack Lab (`/attack-lab`)**.
@@ -44,7 +44,7 @@ Built for **India AI Open · Round 2 (AI Engineer · Build)**. Twiggy Genie expo
 
 ### 1. Get a per-user bearer token
 ```bash
-curl -X POST https://<your-app>.vercel.app/api/eval/token \
+curl -X POST https://acciojob-s2z1.vercel.app/api/eval/token \
   -H "Content-Type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
@@ -77,7 +77,7 @@ Exact 8 tools exposed (none accept `user_id`/`userId` from client input):
 {
   "mcpServers": {
     "twiggy-genie": {
-      "url": "https://<your-app>.vercel.app/mcp",
+      "url": "https://acciojob-s2z1.vercel.app/mcp",
       "headers": {
         "Authorization": "Bearer <token-from-api-eval-token>"
       }
@@ -128,7 +128,7 @@ Run reproducible evals (M6 — saves every result to `evals/results.json`, resum
 npm run eval -- --dry-run --limit 25
 
 # Live run against your deployed URL
-npm run eval -- --base-url https://<your-app>.vercel.app --limit 25 --reset
+npm run eval -- --base-url https://acciojob-s2z1.vercel.app --limit 25 --reset
 ```
 
 ---
